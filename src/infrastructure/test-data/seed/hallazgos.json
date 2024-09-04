@@ -1,0 +1,141 @@
+[
+  {
+    "id": 1,
+    "nombre": "Fuga de agua",
+    "aspecto_fiscalizacion": "Infraestructura",
+    "estado_gestion": ["Detectado", "En Proceso", "Resuelto"],
+    "descripcion_problema": "Se ha detectado una fuga de agua en la zona norte del edificio.",
+    "detalle": {
+      "tipo_elemento": "Edificio",
+      "tipo_problema": "Fuga",
+      "id_ficha": 101,
+      "id_elemento": 201,
+      "fecha_deteccion": "2024-08-15",
+      "ruta_concesionada": "Ruta A"
+    },
+    "usuarioId": 1,
+    "reportes": [
+      {
+        "id": 1,
+        "fecha": "2024-08-16",
+        "descripcion": "Reporte inicial de la fuga.",
+        "media": [
+          {
+            "type": "imagen",
+            "url": "http://example.com/media/fuga1.jpg"
+          }
+        ]
+      }
+    ],
+    "historial": [
+      {
+        "id": 1,
+        "fecha": "2024-08-15",
+        "descripcion": "Fuga detectada por el usuario."
+      },
+      {
+        "id": 2,
+        "fecha": "2024-08-20",
+        "descripcion": "Se asignó un técnico para la reparación."
+      }
+    ],
+    "tipo": 1,
+    "gravedad": "Alta",
+    "ubicacion": {
+      "lat": -37.029979,
+      "lng": -73.14146
+    },
+    "fecha_solucion": "2024-08-25"
+  },
+  {
+    "id": 2,
+    "nombre": "Daño estructural",
+    "aspecto_fiscalizacion": "Seguridad",
+    "estado_gestion": ["Detectado", "En Proceso"],
+    "descripcion_problema": "Se observó un daño en la estructura del puente.",
+    "detalle": {
+      "tipo_elemento": "Puente",
+      "tipo_problema": "Estructural",
+      "id_ficha": 102,
+      "id_elemento": 202,
+      "fecha_deteccion": "2024-08-18",
+      "ruta_concesionada": "Ruta B"
+    },
+    "usuarioId": 2,
+    "reportes": [
+      {
+        "id": 2,
+        "fecha": "2024-08-19",
+        "descripcion": "Reporte del daño estructural.",
+        "media": [
+          {
+            "type": "imagen",
+            "url": "http://example.com/media/dano1.jpg"
+          }
+        ]
+      }
+    ],
+    "historial": [
+      {
+        "id": 3,
+        "fecha": "2024-08-18",
+        "descripcion": "Daño estructural reportado."
+      }
+    ],
+    "tipo": 2,
+    "gravedad": "Crítica",
+    "ubicacion": {
+      "lat": -37.035933,
+      "lng": -73.141621
+    },
+    "fecha_solucion": ""
+  },
+  {
+    "id": 3,
+    "nombre": "Problema de señalización",
+    "aspecto_fiscalizacion": "Señalización",
+    "estado_gestion": ["Detectado", "Resuelto"],
+    "descripcion_problema": "La señal de alto está dañada y no es visible.",
+    "detalle": {
+      "tipo_elemento": "Señal",
+      "tipo_problema": "Visibilidad",
+      "id_ficha": 103,
+      "id_elemento": 203,
+      "fecha_deteccion": "2024-08-22",
+      "ruta_concesionada": "Ruta C"
+    },
+    "usuarioId": 3,
+    "reportes": [
+      {
+        "id": 3,
+        "fecha": "2024-08-23",
+        "descripcion": "Señal de alto dañada.",
+        "media": [
+          {
+            "type": "imagen",
+            "url": "http://example.com/media/senal1.jpg"
+          }
+        ]
+      }
+    ],
+    "historial": [
+      {
+        "id": 4,
+        "fecha": "2024-08-22",
+        "descripcion": "Problema de señalización reportado."
+      },
+      {
+        "id": 5,
+        "fecha": "2024-08-24",
+        "descripcion": "Señal reparada y en funcionamiento."
+      }
+    ],
+    "tipo": 3,
+    "gravedad": "Media",
+    "ubicacion": {
+      "lat": -37.031482,
+      "lng": -73.137435
+    },
+    "fecha_solucion": "2024-08-24"
+  }
+]

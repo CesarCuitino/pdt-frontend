@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "nombre": "Lucho Terreno",
+    "email": "terreno@test.com",
+    "roles": [2001],
+    "active": true,
+    "empresa": {
+      "nombre": "Empresa A"
+    }
+  },
+  {
+    "id": 2,
+    "nombre": "Gerardo Oficina",
+    "email": "oficina@test.com",
+    "roles": [1984],
+    "active": false,
+    "empresa": {
+      "nombre": "Empresa B"
+    }
+  },
+  {
+    "id": 3,
+    "nombre": "César Admin",
+    "email": "admin@test.com",
+    "roles": [5150],
+    "active": true,
+    "empresa": {
+      "nombre": "Empresa C"
+    }
+  }
+]
