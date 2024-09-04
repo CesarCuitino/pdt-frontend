@@ -10,7 +10,7 @@ Esta documentación está en desarrollo y es susceptible a cambios.
 
 ```sh
 # clonar el proyecto
-git clone https://github.com/axioma/pdt-frontend.git
+git clone https://github.com/Ahainfor/pdt-frontend
 
 # entrar al directorio del proyecto
 cd pdt-frontend
