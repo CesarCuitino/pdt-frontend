@@ -4,6 +4,8 @@ Autor: [César Cuitiño](https://www.linkedin.com/in/cesarcuitino/)
 
 Esta documentación está en desarrollo y es susceptible a cambios.
 
+URL de desarrollo: [https://pdt-frontend.pages.dev](https://pdt-frontend.pages.dev)
+
 ## 1. Requerimientos
 
 - [Node.js 20+](https://nodejs.org/en/download)
