@@ -1,20 +1,16 @@
 import { useLocation, Navigate, Outlet } from "react-router-dom";
-import { useAppSelector } from "@/application/hooks/redux";
+import { useAuthStore } from "@/stores/auth.store";
 
 interface RequireAuthType {
   allowedRoles: number[];
 }
 
 const RequireAuth = ({ allowedRoles }: RequireAuthType) => {
-  console.log("RequireAuth init");
-  const { user } = useAppSelector((state) => state.user);
-  console.log("RequireAuth user", user);
+  const authUser = useAuthStore.getState().authUser;
   const location = useLocation();
-  if (!user?.roles || !user.roles.some((role) => allowedRoles.includes(role))) {
-    console.log("No tiene permiso para acceder a esta ruta");
+  if (!authUser?.roles || !authUser.roles.some((role) => allowedRoles.includes(role))) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
-  console.log("Outlet");
   return <Outlet />;
 };
 

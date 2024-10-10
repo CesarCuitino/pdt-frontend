@@ -31,6 +31,8 @@ expect.extend(matchers);
 */
 import { server } from "./src/mocks/node";
 
-beforeAll(() => server.listen());
+beforeAll(() => {
+  global.BASE_URL = 'http://localhost:5173';
+  server.listen()});
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());

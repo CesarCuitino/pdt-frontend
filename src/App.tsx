@@ -13,8 +13,10 @@ import Unauthorized from "@/presentation/pages/unauthorized/Unauthorized";
 import PublicLayout from "@/presentation/components/PublicLayout";
 import PrivateLayout from "@/presentation/components/PrivateLayout";
 import RequireAuth from "@/presentation/components/RequireAuth";
-import RoleBasedComponent from "@/presentation/components/RoleBasedComponent";
-import { ROLES } from "@/modules/usuarios/domain/User";
+//import RoleBasedComponent from "@/presentation/components/RoleBasedComponent";
+import { ROLES } from "@/modules/user/domain/User";
+import RecuperarPassword from "@/presentation/pages/recuperar-password/RecuperarPassword";
+import Home from "@/presentation/pages/home/Home";
 
 export default function App() {
   return (
@@ -22,20 +24,21 @@ export default function App() {
       {/* Rutas públicas */}
       <Route element={<PublicLayout />}>
         <Route path="login" element={<Login />} />
+        <Route path="recuperar-password" element={<RecuperarPassword />} />
         <Route path="unauthorized" element={<Unauthorized />} />
         <Route path="*" element={<NotFound />} />
       </Route>
 
       {/* Rutas privadas */}
-      <Route element={<PrivateLayout />}>
-        <Route
-          element={
-            <RequireAuth
-              allowedRoles={[ROLES.Admin, ROLES.Terreno, ROLES.Oficina]}
-            />
-          }
-        >
-          <Route path="/" element={<RoleBasedComponent />} />
+      <Route
+        element={
+          <RequireAuth
+            allowedRoles={[ROLES.Admin, ROLES.Terreno, ROLES.Oficina]}
+          />
+        }
+      >
+        <Route element={<PrivateLayout />}>
+          <Route path="/" element={<Home />} />
         </Route>
       </Route>
     </Routes>

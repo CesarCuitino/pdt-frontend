@@ -1,0 +1,121 @@
+[
+  {
+    "id": 1,
+    "id_ruta": 1,
+    "id_ficha": "IU246622",
+    "ruta": {
+      "id":1,
+      "nombre":"Ruta 5",
+      "fecha":"2024-08-12T00:00:00.000Z"
+    },
+    "id_responsable":2,
+    "macroubicacion": "Sector A",
+    "nombre": "Fuga de agua",
+    "tipo_elemento": "Tubería",
+    "km_inicio": "5.2",
+    "tipo_problema": "Fuga",
+    "aspecto_fiscalizacion": "Estructuras",
+    "descripcion_problema": "Se detectó una fuga en la tubería principal.",
+    "fecha_deteccion": "2024-08-12T00:00:00.000Z",
+    "fecha_limite": "2024-08-12T00:00:00.000Z",
+    "fecha_solucion": "2024-08-12T00:00:00.000Z",
+    "estado_gestion": "Abierto",
+    "gravedad": "Alta",
+    "reportes": [
+      {
+        "id": 1,
+        "fecha": "2024-09-21T00:00:00.000Z",
+        "descripcion": "Informe inicial de la fuga.",
+        "media": [
+          {
+            "type": "imagen",
+            "url": "http://example.com/fuga1.jpg"
+          }
+        ]
+      }
+    ],
+    "historial": [
+      {
+        "id": 1,
+        "fecha": "2024-09-22T00:00:00.000Z",
+        "descripcion": "Hallazgo detectado por usuario."
+      },
+      {
+        "id": 2,
+        "fecha": "2024-09-23T00:00:00.000Z",
+        "descripcion": "Administrador modificó el estado del hallazgo a 'En revisión'."
+      }
+    ],
+    "geolocation": {
+      "latitude": -33.772499,
+      "longitude": -70.743467
+    },
+    "marker": null
+  },
+  {
+    "id": 2,
+    "id_ruta": 1,
+    "id_ficha": "IU246623",
+    "ruta": {
+      "id":1,
+      "nombre":"Ruta 5",
+      "fecha":"2024-08-12T00:00:00.000Z"
+    },
+    "id_responsable":2,
+    "macroubicacion": "Sector B",
+    "nombre": "Deslizamiento de tierra",
+    "tipo_elemento": "Terreno",
+    "km_inicio": "10.5",
+    "tipo_problema": "Deslizamiento",
+    "aspecto_fiscalizacion": "Drenaje",
+    "descripcion_problema": "Se reportó un deslizamiento en el km 10.5.",
+    "fecha_deteccion": "2024-08-12T00:00:00.000Z",
+    "fecha_limite": "2024-08-12T00:00:00.000Z",
+    "fecha_solucion": "2024-08-12T00:00:00.000Z",
+    "estado_gestion": "Cerrado",
+    "gravedad": "Media",
+    "reportes": [],
+    "historial": [],
+    "geolocation": {
+      "latitude": -34.513161,
+      "longitude": -70.926955
+    },
+    "marker": null
+  },
+  {
+    "id": 3,
+    "id_ruta": 1,
+    "id_ficha": "IU246624",
+    "ruta": {
+      "id":1,
+      "nombre":"Ruta 5",
+      "fecha":"2024-08-12T00:00:00.000Z"
+    },
+    "id_responsable":3,
+    "macroubicacion": "Sector C",
+    "nombre": "Bache en la carretera",
+    "tipo_elemento": "Carretera",
+    "km_inicio": "-2.0",
+    "tipo_problema": "",
+    "aspecto_fiscalizacion": "Seguridad Vial",
+    "descripcion_problema": "",
+    "fecha_deteccion": "2024-08-12T00:00:00.000Z",
+    "fecha_limite": "2024-08-12T00:00:00.000Z",
+    "fecha_solucion": "2024-08-12T00:00:00.000Z",
+    "estado_gestion": "Abierto",
+    "gravedad": "Baja",
+    "reportes": [],
+    "historial": [
+      {
+        "id": 1,
+        "fecha": "",
+        "descripcion":"El problema fue solucionado."
+      }
+   ],
+  	"geolocation":{
+  	    "latitude": -35.525231,
+        "longitude": -71.682286
+  	},
+    "marker": null
+  }
+]

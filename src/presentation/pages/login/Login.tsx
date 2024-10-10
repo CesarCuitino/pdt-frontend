@@ -1,12 +1,12 @@
-import { Button, Form, Grid, Input, theme, Typography } from "antd";
+import { Button, Flex, Form, Grid, Input, Select, theme, Typography } from "antd";
 import { LockOutlined, MailOutlined } from "@ant-design/icons";
-import { Link } from "react-router-dom";
-import { useAuth } from "@/application/hooks/auth.ts";
-import { useAppSelector } from "@/application/hooks/redux.ts";
+import { Link, Navigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { SnackbarUtilities } from "@/shared/utils/snackbarManager";
 
 const { useToken } = theme;
 const { useBreakpoint } = Grid;
-const { Text, Title } = Typography;
+const { Title } = Typography;
 
 interface FormValues {
   email: string;
@@ -14,18 +14,19 @@ interface FormValues {
 }
 
 export default function Login() {
-  const { handleLogin, isLoading } = useAuth();
+  const { handleLogin, isLoading, authUser } = useAuth();
   const { token } = useToken();
   const screens = useBreakpoint();
+  const [form] = Form.useForm<FormValues>();
 
   const onFinish = async (values: FormValues) => {
-    console.log("Campos recibidos: ", values);
     const { email, password } = values;
     // Si falla, el error sera manejado por Axios Interceptor
     // Firma un contrato con Backend para que devuelve un objeto { status, message }
     const response = await handleLogin(email, password);
-    console.log("onFinish response", response);
-    console.log("onFinish end");
+    if (response.message) {
+      SnackbarUtilities.toast(response.message,response.status)
+    }
   };
 
   const styles = {
@@ -59,23 +60,50 @@ export default function Login() {
     },
     title: {
       fontSize: screens.md ? token.fontSizeHeading2 : token.fontSizeHeading3,
+      marginBottom: token.marginXL
     },
   };
 
-  const { user } = useAppSelector((state) => state.user);
-  console.log("user en Login", user);
+  const handleRoleChange = (value: string) => {
+    let email = '';
+    let password = '';
+
+    switch (value) {
+      case 'terreno':
+        email = 'terreno1@test.com';
+        password = 'password';
+        break;
+      case 'oficina':
+        email = 'oficina1@test.com';
+        password = 'password';
+        break;
+      case 'admin':
+        email = 'admin@test.com';
+        password = 'password';
+        break;
+    }
+
+    form.setFieldsValue({ email, password });
+  };
+
+  if (authUser !== null) {
+    return <Navigate to={"/"} />;
+  }
 
   return (
     <section style={styles.section}>
       <div style={styles.container}>
         <div style={styles.header}>
           <Title style={styles.title}>Log in</Title>
-          <Text style={styles.text}>
-            Email: terreno@test.com, Password: password
-          </Text>
+          <Select onChange={handleRoleChange} placeholder="Seleccione rol de prueba" style={{ width: "100%" }}>
+            <Select.Option value="terreno">Terreno</Select.Option>
+            <Select.Option value="oficina">Oficina</Select.Option>
+            <Select.Option value="admin">Administrador</Select.Option>
+          </Select>
         </div>
         <Form
           name="form_login"
+          form={form}
           onFinish={onFinish}
           layout="vertical"
           requiredMark="optional"
@@ -111,7 +139,9 @@ export default function Login() {
             {/*<Form.Item name="remember" valuePropName="checked" noStyle>
               <Checkbox>Recordarme</Checkbox>
             </Form.Item>*/}
-            <Link to="/recuperar-password">Recuperar password</Link>
+            <Flex justify="space-between">
+              <Link to="/recuperar-password">Recuperar password</Link>
+            </Flex>
           </Form.Item>
           <Form.Item style={{ marginBottom: "0px" }}>
             <Button

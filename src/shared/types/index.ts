@@ -6,4 +6,23 @@ export enum STATUS {
   Info = "info",
   Warning = "warning",
   Loading = "loading",
+  Default = "default",
+}
+
+export type StatusOptions =
+  | "success"
+  | "error"
+  | "info"
+  | "warning"
+  | "default"
+  | undefined;
+
+export enum TOKEN {
+  ACCESS = "pdt_access_token",
+  REFRESH = "pdt_refresh_token",
+}
+
+export interface StandardResponse {
+  status: StatusOptions;
+  message?: string;
 }

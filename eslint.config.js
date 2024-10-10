@@ -1,3 +1,4 @@
+// eslint.config.js
 import js from "@eslint/js";
 import globals from "globals";
 import react from "eslint-plugin-react";
@@ -31,7 +32,7 @@ export default tseslint.config(
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    parser: "@typescript-eslint/parser", // Añade el parser de TypeScript
+    parser: "@typescript-eslint/parser",
     plugins: {
       react: react,
       "react-hooks": reactHooks,
@@ -39,13 +40,20 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      "react-hooks/rules-of-hooks": "error", // Verifica las reglas de los hooks
-      "react-hooks/exhaustive-deps": "warn", // Verifica las dependencias de los hooks
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "warn",
       ...react.configs.recommended.rules,
       ...react.configs["jsx-runtime"].rules,
       "@typescript-eslint/no-explicit-any": "off",
-      "@typescript-eslint/ban-types": "on", //https://redux.js.org/usage/usage-with-typescript#type-checking-middleware
+      "@typescript-eslint/ban-types": "error", // Cambiado de "on" a "error"
       "import/no-unresolved": "error",
+      // Añadir reglas para variables no utilizadas e imports no usados
+      "@typescript-eslint/no-unused-vars": "warn",
+      "unused-imports/no-unused-imports": "warn",
+      "unused-imports/no-unused-vars": [
+        "warn",
+        { "vars": "all", "varsIgnorePattern": "^_", "args": "after-used", "argsIgnorePattern": "^_" }
+      ],
     },
   }
 );

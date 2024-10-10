@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "title": "Hallazgo nueva asignacion",
+    "content": "Se te ha asignado una nueva tarea para revisar el informe de seguridad.",
+    "fecha": "2023-05-15T00:00:00.000Z",
+    "tag": "Asignación",
+    "hallazgo_id": 1,
+    "user_id":2
+  },
+  {
+    "id": 2,
+    "title": "Hallazgo actualización de gravedad",
+    "content": "El hallazgo #1 ha sido marcado como resuelto.",
+    "fecha": "2023-05-16T00:00:00.000Z",
+    "tag": "Gravedad",
+    "hallazgo_id": 1,
+    "user_id":2
+  },
+  {
+    "id": 3,
+    "title": "Hallazgo actualización de estado",
+    "content": "Se ha detectado una vulnerabilidad crítica en el sistema principal.",
+    "fecha": "2023-05-17T00:00:00.000Z",
+    "tag": "Estado",
+    "hallazgo_id": 3,
+    "user_id":3
+  },
+  {
+    "id": 4,
+    "title": "Hallazgo fecha límite por vencer",
+    "content": "La fecha límite para completar la auditoría es en 3 días.",
+    "fecha": "2023-05-18T00:00:00.000Z",
+    "tag": "Fechas",
+    "hallazgo_id":2,
+    "user_id":2
+  },
+  {
+    "id": 5,
+    "title": "Hallazgo eliminado",
+    "content": "Se ha programado una reunión de equipo para mañana a las 10:00 AM.",
+    "fecha": "2023-05-19T00:00:00.000Z",
+    "tag": "Notificación",
+    "hallazgo_id":null,
+    "user_id":2
+  },
+  {
+    "id": 6,
+    "title": "Hallazgo modificacion Aspecto de fiscalizacion",
+    "content": "El hallazgo #456 ha sido reabierto para revisión adicional.",
+    "fecha": "2023-05-20T00:00:00.000Z",
+    "tag": "Estado",
+    "hallazgo_id":3,
+    "user_id":3
+  }
+]
+

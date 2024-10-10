@@ -1,14 +1,15 @@
 import hmacSHA512 from "crypto-js/hmac-sha512";
-import { User } from "@/modules/usuarios/domain/User";
+import { User } from "@/modules/user/domain/User";
 
 interface JWTHeader {
   alg: string;
   typ: string;
 }
 
-interface JWTPayload extends User {
+export interface JWTPayload {
   iat?: number;
   exp?: number;
+  user: User;
 }
 
 export function base64UrlEncode(str: string | object): string {
@@ -42,8 +43,7 @@ export function parseJWT(
 
 export function isTokenExpired(payload: JWTPayload): boolean {
   const currentTime = Math.floor(Date.now() / 1000);
-  //@ts-expect-error siempre viene payload
-  return payload.exp < currentTime;
+  return payload.exp !== undefined && payload.exp < currentTime;
 }
 
 export function generateJWT(
