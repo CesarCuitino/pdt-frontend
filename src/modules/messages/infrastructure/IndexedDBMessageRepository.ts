@@ -30,9 +30,9 @@ export const IndexedDBMessageRepository: MessageRepository = {
       throw error;
     }
   },
-  create: async (mensaje) => {
+  create: async (message) => {
     try {
-      const id = await db.messages.add(mensaje);
+      const id = await db.messages.add(message);
       const createdMessage = await db.messages.get(id);
       if (!createdMessage) {
         throw new Error("No se pudo crear el mensaje");
@@ -60,10 +60,10 @@ export const IndexedDBMessageRepository: MessageRepository = {
     try {
       const messageToRemove = await db.messages.get(messageId);
       if (!messageToRemove) {
-        return false;
+        throw new Error("No se pudo encontrar el mensaje a eliminar");
       }
       await db.messages.delete(messageId);
-      return true;
+      return messageToRemove;
     } catch (error) {
       console.error("Error al eliminar el mensaje:", error);
       throw error;
