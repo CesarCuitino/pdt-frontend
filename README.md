@@ -4,11 +4,15 @@ Autor: [César Cuitiño](https://www.linkedin.com/in/cesarcuitino/)
 
 Esta documentación está en desarrollo y es susceptible a cambios.
 
-URL de desarrollo: [https://pdt-frontend.pages.dev](https://pdt-frontend.pages.dev)
+URL de desarrollo: 
+
+[https://pdt-frontend.pages.dev](https://pdt-frontend.pages.dev) (10-10-2024)
+[https://pdt-frontend-m4.pages.dev](https://pdt-frontend-m4.pages.dev) (15-11-2024)
 
 ## 1. Requerimientos
 
 - [Node.js 20+](https://nodejs.org/en/download)
+- [OSRM](https://project-osrm.org/)
 
 ## 2. Instalación rápida
 

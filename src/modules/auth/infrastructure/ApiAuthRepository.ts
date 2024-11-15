@@ -11,12 +11,13 @@ import { Auth } from "@/modules/auth/domain/Auth";
 export const ApiAuthRepository: AuthRepository = {
   login: async (email, password) => {
     try {
-      const response: LoginResponse = await httpClient.post(`/auth/login`, {
+      const response: LoginResponse = await httpClient.post(`/api/auth/login`, {
       email,
       password,
     });
     return response;
     } catch (e) {
+      console.log(e)
       return { status:STATUS.Error, accessToken:null, refreshToken:null, authUser:null }
     }
     
@@ -31,7 +32,7 @@ export const ApiAuthRepository: AuthRepository = {
   },
   register: async (email, password) => {
     try {
-      const response: RegisterResponse = await httpClient.post(`/auth/register`, {
+      const response: RegisterResponse = await httpClient.post(`/api/auth/register`, {
       email,
       password,
     });
@@ -44,7 +45,7 @@ export const ApiAuthRepository: AuthRepository = {
   refreshToken: async (localRefreshToken) => {
     try {
       console.log("ApiAuthRepository refreshToken")
-      const response: Auth = await httpClient.post(`/auth/refresh-token`, {
+      const response: Auth = await httpClient.post(`/api/auth/refresh`, {
         refreshToken:localRefreshToken,
       });
       console.log(response)
@@ -55,7 +56,7 @@ export const ApiAuthRepository: AuthRepository = {
   },
   recoverPassword: async (email) => {
     try {
-      const response: StandardResponse = await httpClient.post(`/auth/recover-password`, {
+      const response: StandardResponse = await httpClient.post(`/api/auth/recover-password`, {
         email,
       });
       return response;

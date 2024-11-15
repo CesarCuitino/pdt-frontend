@@ -10,11 +10,12 @@
 
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { SnackbarProvider } from "notistack";
+//import { SnackbarProvider } from "notistack";
 import { AxiosInterceptor } from "@/axios/axios";
 import App from "@/App.tsx";
+import { App as AntdApp } from "antd";
 import "./index.css";
-import { SnackbarUtilitiesConfigurator } from "@/shared/utils/snackbarManager.tsx";
+import { SnackbarConfigurator } from "@/shared/utils/snackbarManager.tsx";
 import { ConfigProvider } from 'antd';
 /**
  * Inicializa los interceptores de Axios para el manejo de solicitudes y respuestas.
@@ -41,11 +42,11 @@ root.render(
       },
     }}
   >
-  <SnackbarProvider>
-    <SnackbarUtilitiesConfigurator />
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </SnackbarProvider>
+    <AntdApp message={{maxCount: 3, duration: 5}} >
+      <SnackbarConfigurator />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </AntdApp>
   </ConfigProvider>
 );

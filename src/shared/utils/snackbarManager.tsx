@@ -1,19 +1,18 @@
-import { useSnackbar, VariantType } from "notistack";
-import React from "react";
+import { App } from 'antd';
+import { MessageInstance, NoticeType } from 'antd/es/message/interface';
 import { STATUS } from "@/shared/types";
 
-let useSnackbarRef: ReturnType<typeof useSnackbar>;
+//let useSnackbarRef: ReturnType<typeof App.useApp>;
+let useSnackbarRef: MessageInstance;
 
-export const SnackbarUtilitiesConfigurator: React.FC = () => {
-  useSnackbarRef = useSnackbar();
+export const SnackbarConfigurator: React.FC = () => {
+  useSnackbarRef = App.useApp().message;
   return null;
 };
 
-export const SnackbarUtilities = {
-  toast(msg: string, variant: VariantType = "default") {
-    useSnackbarRef.enqueueSnackbar(msg, {
-      variant: variant,
-    });
+export const snackbar = {
+  toast(msg: string, type: NoticeType = STATUS.Info) {
+    useSnackbarRef[type](msg);
   },
   success(msg: string) {
     this.toast(msg, STATUS.Success);

@@ -1,21 +1,22 @@
-import React from 'react';
-import { Drawer} from 'antd';
+import { Drawer, DrawerProps} from 'antd';
 import { useResponsive } from '@/hooks/useResponsive';
 
 interface CustomDrawerProps {
+  id: string;
   open: boolean | undefined;
-  onClose: () => void;
+  onClose: DrawerProps['onClose'];
   children: React.ReactNode;
 }
 
-const CustomDrawerLeft: React.FC<CustomDrawerProps> = ({open, onClose, children}) => {
+const CustomDrawerLeft: React.FC<CustomDrawerProps> = ({open, onClose, children, id}) => {
   const { lg } = useResponsive();
 
   return (
     <Drawer
-      className="drawer-close-button-right"
+      id={id}
+      className="drawer-close-button-right custom-drawer-left"
       open={open}
-      onClose={onClose}
+      onClose={onClose && ((e) => onClose(e))}
       placement="left"
       mask={false}
       getContainer={false}

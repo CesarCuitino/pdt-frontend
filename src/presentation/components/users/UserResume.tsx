@@ -17,8 +17,8 @@ const UserResume: React.FC<UserResumeProps> = ({ user }) => {
 
   return (
     <Flex align="top" gap="middle">
-      <Badge dot color={user.is_online ? 'green' : 'red'}>
-        <Avatar icon={<FiUser />} size={44} />
+      <Badge dot color={user.is_online ? 'green' : 'red'} data-testid="online-indicator">
+        <Avatar src={user.foto} icon={<FiUser />} size={44} />
       </Badge>
       <Flex vertical>
         <Title level={3}>{user.nombre}</Title>

@@ -2,7 +2,7 @@ import { Button, Flex, Form, Grid, Input, theme, Typography } from "antd";
 import { MailOutlined } from "@ant-design/icons";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { SnackbarUtilities } from "@/shared/utils/snackbarManager";
+import { snackbar } from "@/shared/utils/snackbarManager";
 
 const { useToken } = theme;
 const { useBreakpoint } = Grid;
@@ -23,7 +23,7 @@ export default function RecuperarPassword() {
     // Firma un contrato con Backend para que devuelve un objeto { status, message }
     const response = await handleRecoverPassword(email);
     if (response.message) {
-      SnackbarUtilities.toast(response.message,response.status)
+      snackbar.toast(response.message,response.status)
     }
   };
 

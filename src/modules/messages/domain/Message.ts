@@ -1,10 +1,10 @@
 export interface Message {
-  id: number;
+  id: string;
   title: string;
   content: string;
   fecha: string;
   tag: Tag;
-  hallazgo_id: number | null;
+  hallazgo_id: string | null;
 }
 
 export type Tag = "Asignación" | "Notificación" | "Gravedad" | "Estado" | "Fechas";
@@ -15,12 +15,12 @@ export function isMessage(obj: any): { isValid: boolean; errorMessage?: string }
   }
 
   const checks: [keyof Message, string, (value: any) => boolean][] = [
-    ['id', 'number', (v) => typeof v === 'number'],
+    ['id', 'string', (v) => typeof v === 'string'],
     ['title', 'string', (v) => typeof v === 'string'],
     ['content', 'string', (v) => typeof v === 'string'],
     ['fecha', 'string', (v) => typeof v === 'string'],
     ['tag', 'Tag', (v) => typeof v === 'string' && ['Asignación', 'Notificación', 'Gravedad', 'Estado', 'Fechas'].includes(v)],
-    ['hallazgo_id', 'number | null', (v) => typeof v === 'number' || v === null],
+    ['hallazgo_id', 'string | null', (v) => typeof v === 'string' || v === null],
   ];
 
   for (const [key, type, check] of checks) {

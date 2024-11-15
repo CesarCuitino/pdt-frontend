@@ -2,12 +2,12 @@ import { MessageRepository } from "@/modules/messages/domain/MessageRepository";
 import { Message } from "@/modules/messages/domain/Message";
 
 // Obtener un mensaje por ID
-const getById = (repository: MessageRepository) => async (messageId: number) => {
+const getById = (repository: MessageRepository) => async (messageId: string) => {
   return await repository.getById(messageId);
 };
 
 // Obtener mensajes por userId
-const getByUserId = (repository: MessageRepository) => async (userId: number) => {
+const getByUserId = (repository: MessageRepository) => async (userId: string) => {
   return await repository.getByUserId(userId);
 };
 
@@ -24,12 +24,12 @@ const create = (repository: MessageRepository) => async (mensaje: Omit<Message, 
 // Actualizar un mensaje existente
 const update =
   (repository: MessageRepository) =>
-  async (mensaje: Partial<Message> & { id: number }) => {
+  async (mensaje: Partial<Message> & { id: string }) => {
     return await repository.update(mensaje);
   };
 
 // Eliminar un mensaje
-const remove = (repository: MessageRepository) => async (messageId: number) => {
+const remove = (repository: MessageRepository) => async (messageId: string) => {
   return await repository.remove(messageId);
 };
 

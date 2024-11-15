@@ -2,9 +2,9 @@ import { RutaRecord } from './RutaRecord';
 
 export interface RutaRecordRepository {
   getAll(): Promise<RutaRecord[]>;
-  getById(id: number): Promise<RutaRecord | null>;
-  getByUserId(userId: number): Promise<RutaRecord[] | null>;
+  getById(id: string): Promise<RutaRecord | null>;
+  getByUserId(userId: string): Promise<RutaRecord[] | null>;
   create(rutaRecord: Omit<RutaRecord, 'id'>): Promise<RutaRecord | null>;
-  update(rutaRecord: Partial<RutaRecord> & { id: number }): Promise<RutaRecord | null>;
-  remove(id: number): Promise<RutaRecord>;
+  update(rutaRecord: Partial<RutaRecord> & { id: string }): Promise<RutaRecord | null>;
+  remove(id: string): Promise<RutaRecord>;
 }

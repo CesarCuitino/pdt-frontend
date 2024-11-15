@@ -1,8 +1,8 @@
 [
     {
-        "id": 1,
-        "user_id": 2,
-        "ruta_id": 1,
+        "id": "1",
+        "user_id": "2",
+        "ruta_id": "1",
         "ruta_status": "Asignada",
         "fecha_limite": "2024-10-17T00:00:00.000Z",
         "fecha_inicio": null,
@@ -10,9 +10,9 @@
         "fecha_fin": null
     },
     {
-        "id": 2,
-        "user_id": 2,
-        "ruta_id": 1,
+        "id": "2",
+        "user_id": "2",
+        "ruta_id": "1",
         "ruta_status": "En gestión",
         "fecha_limite": "2024-10-15T09:45:00.000Z",
         "fecha_inicio": "2024-10-06T08:16:00.000Z",
@@ -20,9 +20,9 @@
         "fecha_fin": null
     },
     {
-        "id": 3,
-        "user_id": 2,
-        "ruta_id": 1,
+        "id": "3",
+        "user_id": "2",
+        "ruta_id": "1",
         "ruta_status": "Terminada",
         "fecha_limite": "2024-10-17T09:45:00.000Z",
         "fecha_inicio": "2024-10-06T08:16:00.000Z",

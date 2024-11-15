@@ -1,6 +1,7 @@
 import { Hallazgo } from "@/modules/hallazgo/domain/Hallazgo";
 import { HallazgoRepository } from "@/modules/hallazgo/domain/HallazgoRepository";
-import { db } from "@/data/data.test";
+import { db } from "@/data/data-test";
+import { STATUS } from "@/shared/types";
 
 export const IndexedDBHallazgoRepository: HallazgoRepository = {
   getById: async (hallazgoId) => {
@@ -65,6 +66,16 @@ export const IndexedDBHallazgoRepository: HallazgoRepository = {
       console.error("Error al eliminar el hallazgo:", error);
       throw error;
     }
+  },
+  fileUpload: async (file) => {
+    console.log("file", file);
+    // Emular un retraso de 5 segundos
+    await new Promise(resolve => setTimeout(resolve, 5000));
+
+    return {
+      status: STATUS.Success,
+      message: "Archivo subido correctamente",
+    };
   },
 };
 

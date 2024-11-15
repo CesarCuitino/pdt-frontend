@@ -1,10 +1,10 @@
-//import { ApiAuthRepository } from "@/modules/auth/infrastructure/ApiAuthRepository";
 import { createAuthService } from "@/modules/auth/application/AuthUseCases";
-import { FakeAuthRepository as ApiAuthRepository } from "@/modules/auth/infrastructure/FakeAuthRepository";
+//import { ApiAuthRepository } from "@/modules/auth/infrastructure/ApiAuthRepository";
 import { IndexedDBHallazgoRepository } from "@/modules/hallazgo/infrastructure/IndexedDBHallazgoRepository";
+//import { ApiHallazgoRepository } from "@/modules/hallazgo/infrastructure/ApiHallazgoRepository";
 import { createHallazgoService } from "@/modules/hallazgo/application/HallazgoUseCases";
 //import { ApiUserRepository } from "@/modules/user/infrastructure/ApiUserRepository";
-import { IndexedDBUserRepository as ApiUserRepository } from "@/modules/user/infrastructure/IndexedDBUserRepository";
+import { IndexedDBUserRepository } from "@/modules/user/infrastructure/IndexedDBUserRepository";
 import { createUserService } from "@/modules/user/application/UserUseCases";
 import { createRutaService } from "@/modules/ruta/application/RutaUseCases";
 import { createMessageService } from "@/modules/messages/application/MessageUseCases";
@@ -12,10 +12,11 @@ import { IndexedDBMessageRepository } from "@/modules/messages/infrastructure/In
 import { IndexedDBRutaRepository } from "@/modules/ruta/infrastructure/IndexedDBRutaRepository";
 import { createRutaRecordService } from "@/modules/ruta_record/application/RutaRecordUseCases";
 import { IndexedDBRutaRecordRepository } from "@/modules/ruta_record/infrastructure/IndexedDBRutaRecordRepository";
+import { FakeAuthRepository } from "@/modules/auth/infrastructure/FakeAuthRepository";
 
 export const HallazgoService = createHallazgoService(IndexedDBHallazgoRepository);
-export const AuthService = createAuthService(ApiAuthRepository);
-export const UserService = createUserService(ApiUserRepository);
+export const AuthService = createAuthService(FakeAuthRepository);
+export const UserService = createUserService(IndexedDBUserRepository);
 export const RutaService = createRutaService(IndexedDBRutaRepository);
 export const MessageService = createMessageService(IndexedDBMessageRepository);
 export const RutaRecordService = createRutaRecordService(IndexedDBRutaRecordRepository);

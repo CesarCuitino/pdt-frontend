@@ -2,7 +2,7 @@ import { UserRepository } from "@/modules/user/domain/UserRepository";
 import { User } from "@/modules/user/domain/User";
 
 // Obtener un usuario por ID
-const getById = (repository: UserRepository) => async (userId: number) => {
+const getById = (repository: UserRepository) => async (userId: string) => {
   return await repository.getById(userId);
 };
 
@@ -19,12 +19,12 @@ const create = (repository: UserRepository) => async (user: User) => {
 // Actualizar un usuario existente
 const update =
   (repository: UserRepository) =>
-  async (user: Partial<User> & { id: number }) => {
+  async (user: Partial<User> & { id: string }) => {
     return await repository.update(user);
   };
 
 // Eliminar un usuario
-const remove = (repository: UserRepository) => async (userId: number) => {
+const remove = (repository: UserRepository) => async (userId: string) => {
   return await repository.remove(userId);
 };
 

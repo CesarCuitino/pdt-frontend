@@ -1,16 +1,18 @@
-import { useDrawerStore } from '@/stores/drawer.store';
+import { DrawersEnum, useDrawerStore } from '@/stores/drawer.store';
 import RutaContent from '@/presentation/components/rutas/RutaContent';
 import BottomDrawer from '../drawers/BottomDrawer';
 
 const RutaBottomDrawer: React.FC = () => {
-  const { currentBottomRuta, setCurrentBottomRuta } = useDrawerStore();
+  const { bottomComponents, setBottomComponent } = useDrawerStore();
 
   return (
     <BottomDrawer
-      currentBottom={currentBottomRuta}
-      setCurrentBottom={setCurrentBottomRuta}
+      id="ruta-drawer-bottom"
+      currentBottom={bottomComponents.ruta}
+      setCurrentBottom={(bottomComponent) => setBottomComponent(DrawersEnum.Ruta, bottomComponent)}
+      onClose={() => setBottomComponent(DrawersEnum.Ruta, { ...bottomComponents.ruta, data: null, isOpen: false })}
     >
-      <RutaContent ruta={currentBottomRuta.ruta} />
+      <RutaContent ruta={bottomComponents.ruta.data} />
     </BottomDrawer>
   );
 };

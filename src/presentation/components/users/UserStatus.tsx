@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Avatar, Space, Tooltip, Typography } from 'antd';
 import { FiNavigation, FiMapPin } from 'react-icons/fi';
 import { User } from '@/modules/user/domain/User';
-import { useDrawerStore } from '@/stores/drawer.store';
+import { DrawersEnum, useDrawerStore } from '@/stores/drawer.store';
 import { HallazgoService, RutaService } from '@/services';
-import { useGeolocated } from 'react-geolocated';
+//import { useGeolocated } from 'react-geolocated';
 import useNetworkStatus from '@/hooks/useNetworkStatus';
 import { MdOutlineSync, MdOutlineSyncDisabled } from 'react-icons/md';
 import { isUserRoleAdminOrOficina } from '@/presentation/utils/role.utils';
@@ -24,8 +24,9 @@ const UserStatus: React.FC<UserStatusProps> = ({ user, alt = false }) => {
     return null;
   }
 
-  const { setOpenUsersDrawer,setCurrentBottomHallazgo, setCurrentBottomRuta } = useDrawerStore();
-  const authUser = useAuthStore((state) => state.authUser);
+  const { setBottomComponent } = useDrawerStore();
+  //const authUser = useAuthStore((state) => state.authUser);
+  const { authUser } = useAuthStore() as { authUser: User };
   const [rutaIniciada, setRutaIniciada] = useState<Ruta|null>(null);
   
   // @ts-ignore
@@ -33,7 +34,7 @@ const UserStatus: React.FC<UserStatusProps> = ({ user, alt = false }) => {
     console.log("handleShowHallazgo")
     if (user.id_hallazgo_gestion_iniciada) {
       const hallazgo = await HallazgoService.getById(user.id_hallazgo_gestion_iniciada);
-      hallazgo && setCurrentBottomHallazgo({hallazgo: hallazgo, isOpen: true, zIndex: 1000});
+      hallazgo && setBottomComponent(DrawersEnum.Hallazgo, { data: hallazgo, isOpen: true, zIndex: 1000 });
     }
   }
   
@@ -42,24 +43,24 @@ const UserStatus: React.FC<UserStatusProps> = ({ user, alt = false }) => {
     if (user.id_ruta_iniciada) {
       const ruta = await RutaService.getById(user.id_ruta_iniciada);
       console.log("ruta", ruta)
-      setOpenUsersDrawer(false)
-      ruta && setCurrentBottomRuta({ruta: ruta, isOpen: true, zIndex: 1001});
+      setBottomComponent(DrawersEnum.Usuario, { data: null, isOpen: false, zIndex: 1000 });
+      ruta && setBottomComponent(DrawersEnum.Ruta, { data: ruta, isOpen: true, zIndex: 1001 });
     }
   }
 
   const isOnline = useNetworkStatus();
 
-  const { coords, isGeolocationAvailable, isGeolocationEnabled } =
+  /*const { coords, isGeolocationAvailable, isGeolocationEnabled } =
     useGeolocated({
       positionOptions: {
         enableHighAccuracy: false,
       },
       userDecisionTimeout: 5000,
-    });
+    });*/
 
   useEffect(() => {
     if(user.id_ruta_iniciada!==null) {
-      const idRutaIniciada = user.id_ruta_iniciada as number; // para TS
+      const idRutaIniciada = user.id_ruta_iniciada;
       const fetchRuta = async() => {
         const ruta = await RutaService.getById(idRutaIniciada);
         setRutaIniciada(ruta)
@@ -69,7 +70,7 @@ const UserStatus: React.FC<UserStatusProps> = ({ user, alt = false }) => {
   }, [user.id_ruta_iniciada])
     
   return (
-    <Space>
+    <Space data-testid="user-status">
       <div>
       <Tooltip placement="bottom" title={user.id_hallazgo_gestion_iniciada ? "Caso iniciado" : "Caso no iniciado"} arrow={true}>
         <Avatar 
@@ -98,7 +99,7 @@ const UserStatus: React.FC<UserStatusProps> = ({ user, alt = false }) => {
             ) : (
               <Tooltip placement="bottom" title="No sincronizado" arrow={true}><Avatar style={{ backgroundColor: '#ff4d4f' }} icon={<MdOutlineSyncDisabled />} /></Tooltip>
       ))}
-      {!isGeolocationAvailable ? (
+      {/*!isGeolocationAvailable ? (
         <div>Geolocalización no soportada</div>
             ) : !isGeolocationEnabled ? (
               <div>Geolocalización inactiva</div>
@@ -106,7 +107,7 @@ const UserStatus: React.FC<UserStatusProps> = ({ user, alt = false }) => {
               <></>
             ) : (
               <></>
-      )}
+      )*/}
       {isUserRoleAdminOrOficina({user: authUser}) && (
         <>
           {user.id_hallazgo_gestion_iniciada && <Text strong>Caso iniciado</Text>}

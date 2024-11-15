@@ -5,8 +5,7 @@ export enum STATUS {
   Error = "error",
   Info = "info",
   Warning = "warning",
-  Loading = "loading",
-  Default = "default",
+  Loading = "loading"
 }
 
 export type StatusOptions =
@@ -14,7 +13,6 @@ export type StatusOptions =
   | "error"
   | "info"
   | "warning"
-  | "default"
   | undefined;
 
 export enum TOKEN {

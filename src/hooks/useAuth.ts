@@ -8,11 +8,8 @@ export const useAuth = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
   const resetDrawers = useDrawerStore((state) => state.resetDrawers);
-  const authUser = useAuthStore((state) => state.authUser);
-  const setAuthUser = useAuthStore((state) => state.setAuthUser);
-  const setTokens = useAuthStore((state) => state.setTokens);
-  const clearAuth = useAuthStore((state) => state.clearAuth);
-  const initializeAuthUser = useAuthStore((state) => state.initializeAuthUser);
+  const { authUser, setAuth, clearAuth, initializeAuthUser } = useAuthStore();
+  //console.log("useAuth", authUser);
   
   const handleLogout = async () => {
     setIsLoading(true);
@@ -26,9 +23,12 @@ export const useAuth = () => {
       setIsLoading(true);
       const response = await AuthService.login(email, password);
       if(response.status === STATUS.Success) {
+        console.log("response", response);
         if (response.authUser && response.accessToken && response.refreshToken) {
-          setTokens({ accessToken: response.accessToken, refreshToken: response.refreshToken });
-          setAuthUser(response.authUser);
+          setAuth(response.authUser, {
+            accessToken: response.accessToken,
+            refreshToken: response.refreshToken
+          });
         }
       }
       setIsLoading(false);
@@ -72,6 +72,5 @@ export const useAuth = () => {
     isLoading,
     isInitialized,
     authUser,
-    setAuthUser,
   };
 };

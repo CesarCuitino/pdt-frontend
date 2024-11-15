@@ -2,15 +2,15 @@ import { describe, it, expect } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import Login from "@/presentation/pages/login/Login";
 import { BrowserRouter } from "react-router-dom";
-import { SnackbarProvider } from "notistack";
-import { SnackbarUtilitiesConfigurator } from "@/shared/utils/snackbarManager.tsx";
+import { SnackbarConfigurator } from "@/shared/utils/snackbarManager.tsx";
 import { Routes, Route } from "react-router-dom";
+import { App as AntdApp } from "antd";
 import PublicLayout from "@/presentation/components/PublicLayout";
 
 const renderLoginPage = () => {
   render(
-    <SnackbarProvider>
-      <SnackbarUtilitiesConfigurator />
+    <AntdApp message={{top: 200, maxCount: 3}}>
+      <SnackbarConfigurator />
       <BrowserRouter>
       <Routes>
         <Route element={<PublicLayout />}>
@@ -18,7 +18,7 @@ const renderLoginPage = () => {
         </Route>
         </Routes>
       </BrowserRouter>
-    </SnackbarProvider>
+    </AntdApp>
   );
 };
 

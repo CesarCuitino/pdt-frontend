@@ -2,11 +2,11 @@ import { Ruta, isRuta } from "@/modules/ruta/domain/Ruta";
 import { Marker } from 'react-leaflet';
 
 export interface Hallazgo {
-  id: number;
+  id: string;
   id_ficha:string;
-  id_ruta: number;
+  id_ruta: string;
   ruta: Ruta;
-  id_responsable: number | null;
+  id_responsable: string | null;
   macroubicacion: string;
   nombre: string;
   tipo_elemento: string;
@@ -42,6 +42,7 @@ export enum AspectosFiscalizacionEnum {
 
 export enum EstadoGestionEnum {
   Abierto = "Abierto",
+  Iniciado = "Iniciado",
   Cerrado = "Cerrado",
   Rechazado = "Rechazado",
   Anulado = "Anulado",
@@ -59,7 +60,7 @@ export type Geolocation = {
 };
 
 export type Reporte = {
-  id: number;
+  id: string;
   fecha: string;
   descripcion: string;
   media: 
@@ -70,7 +71,7 @@ export type Reporte = {
 };
 
 export type Historial = {
-  id: number;
+  id: string;
   fecha: string;
   descripcion: string;
 };
@@ -94,7 +95,7 @@ function isReporte(obj: any): obj is Reporte {
   return (
     typeof obj === 'object' &&
     obj !== null &&
-    typeof obj.id === 'number' &&
+    typeof obj.id === 'string' &&
     typeof obj.fecha === 'string' &&
     typeof obj.descripcion === 'string' &&
     Array.isArray(obj.media) &&
@@ -106,23 +107,23 @@ function isHistorial(obj: any): obj is Historial {
   return (
     typeof obj === 'object' &&
     obj !== null &&
-    typeof obj.id === 'number' &&
+    typeof obj.id === 'string' &&
     typeof obj.fecha === 'string' &&
     typeof obj.descripcion === 'string'
   );
 }
 
-function isHallazgo(obj: any): { isValid: boolean; errorMessage?: string } {
+export function isHallazgo(obj: any): { isValid: boolean; errorMessage?: string } {
   if (typeof obj !== 'object' || obj === null) {
     return { isValid: false, errorMessage: "El objeto no es válido" };
   }
 
   const checks: [keyof Hallazgo, string, (value: any) => boolean][] = [
-    ['id', 'number', (v) => typeof v === 'number'],
-    ['id_ruta', 'number', (v) => typeof v === 'number'],
+    ['id', 'string', (v) => typeof v === 'string'],
+    ['id_ruta', 'string', (v) => typeof v === 'string'],
     ['id_ficha', 'string', (v) => typeof v === 'string'],
     ['ruta', 'Ruta', isRuta],
-    ['id_responsable', 'number | null', (v) => typeof v === 'number' || v === null],
+    ['id_responsable', 'string | null', (v) => typeof v === 'string' || v === null],
     ['macroubicacion', 'string', (v) => typeof v === 'string'],
     ['nombre', 'string', (v) => typeof v === 'string'],
     ['tipo_elemento', 'string', (v) => typeof v === 'string'],
@@ -131,8 +132,8 @@ function isHallazgo(obj: any): { isValid: boolean; errorMessage?: string } {
     ['aspecto_fiscalizacion', 'AspectosFiscalizacionEnum', (v) => isValidEnum(v, AspectosFiscalizacionEnum)],
     ['descripcion_problema', 'string', (v) => typeof v === 'string'],
     ['fecha_deteccion', 'string', (v) => typeof v === 'string'],
-    ['fecha_limite', 'string', (v) => typeof v === 'string'],
-    ['fecha_solucion', 'string', (v) => typeof v === 'string'],
+    ['fecha_limite', 'string | null', (v) => typeof v === 'string' || v === null],
+    ['fecha_solucion', 'string | null', (v) => typeof v === 'string' || v === null],
     ['estado_gestion', 'EstadoGestionEnum', (v) => isValidEnum(v, EstadoGestionEnum)],
     ['gravedad', 'GravedadEnum', (v) => isValidEnum(v, GravedadEnum)],
     ['reportes', 'Reporte[]', (v) => Array.isArray(v) && v.every(isReporte)],

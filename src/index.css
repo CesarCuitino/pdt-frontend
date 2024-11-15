@@ -87,3 +87,6 @@ html {
 .block {
   display: block;
 }
+.leaflet-control-container .leaflet-routing-container-hide {
+  display: none;
+}

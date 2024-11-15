@@ -12,6 +12,8 @@ import usuariosJSON from "@/data/usuarios.json"
 const secretKey = "secretKey";
 
 const FAKE_USER_TERRENO: User = usuariosJSON[1];
+const FAKE_USER_TERRENO2: User = usuariosJSON[2];
+const FAKE_USER_TERRENO3: User = usuariosJSON[3];
 const FAKE_USER_OFICINA: User = usuariosJSON[5];
 const FAKE_USER_ADMIN: User = usuariosJSON[0];
 
@@ -50,6 +52,44 @@ export const FakeAuthRepository: AuthRepository = {
         accessToken: accessToken,
         refreshToken: refreshToken,
         authUser: FAKE_USER_TERRENO,
+      };
+    } else if (email === "terreno2@test.com" && password === "password") {
+      const accessToken = await new SignJWT({ user: FAKE_USER_TERRENO2 })
+        .setProtectedHeader({ alg: 'HS256' })
+        .setIssuedAt()
+        .setExpirationTime('1d')
+        .sign(new TextEncoder().encode(secretKey));
+
+      const refreshToken = await new SignJWT({ user: FAKE_USER_TERRENO2 })
+        .setProtectedHeader({ alg: 'HS256' })
+        .setIssuedAt()
+        .setExpirationTime('7d')
+        .sign(new TextEncoder().encode(secretKey));
+      return {
+        status: STATUS.Success,
+        message: "Credenciales correctas",
+        accessToken: accessToken,
+        refreshToken: refreshToken,
+        authUser: FAKE_USER_TERRENO2,
+      };
+    } else if (email === "terreno3@test.com" && password === "password") {
+      const accessToken = await new SignJWT({ user: FAKE_USER_TERRENO3 })
+        .setProtectedHeader({ alg: 'HS256' })
+        .setIssuedAt()
+        .setExpirationTime('1d')
+        .sign(new TextEncoder().encode(secretKey));
+
+      const refreshToken = await new SignJWT({ user: FAKE_USER_TERRENO3 })
+        .setProtectedHeader({ alg: 'HS256' })
+        .setIssuedAt()
+        .setExpirationTime('7d')
+        .sign(new TextEncoder().encode(secretKey));
+      return {
+        status: STATUS.Success,
+        message: "Credenciales correctas",
+        accessToken: accessToken,
+        refreshToken: refreshToken,
+        authUser: FAKE_USER_TERRENO3,
       };
     } else if (email === "oficina1@test.com" && password === "password") {
       const accessToken = await new SignJWT({ user: FAKE_USER_OFICINA })

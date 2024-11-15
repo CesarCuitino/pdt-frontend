@@ -3,9 +3,10 @@ import { GravedadEnum, Hallazgo } from "@/modules/hallazgo/domain/Hallazgo";
 import { useEffect, useState, type FC } from "react";
 import { formatDate } from "@/shared/utils/formatDate";
 import { UserService } from "@/services";
-import { ROLES, User } from "@/modules/user/domain/User";
+import { User } from "@/modules/user/domain/User";
 import UserStatus from "../users/UserStatus";
 import { useAuthStore } from "@/stores/auth.store";
+import { isUserRoleAdminOrOficina } from "@/presentation/utils/role.utils";
 
 interface HallazgoResumeProps {
   hallazgo: Hallazgo;
@@ -13,33 +14,34 @@ interface HallazgoResumeProps {
 
 const { Text, Title } = Typography;
 
+const getTagColor = (gravedad: GravedadEnum) => {
+  switch (gravedad) {
+    case GravedadEnum.Alta:
+      return "red";
+    case GravedadEnum.Media:
+      return "orange";
+    case GravedadEnum.Baja:
+      return "warning";
+    default:
+      return "default";
+  }
+}
+
 const HallazgoResume: FC<HallazgoResumeProps> = ({ hallazgo }) => {
 
   const [hallazgoUser, setHallazgoUser] = useState<User | null>(null);
-  const authUser = useAuthStore((state) => state.authUser) as User;
-
-  function getTagColor(gravedad: GravedadEnum) {
-    switch (gravedad) {
-      case GravedadEnum.Alta:
-        return "red";
-      case GravedadEnum.Media:
-        return "orange";
-      case GravedadEnum.Baja:
-        return "warning";
-      default:
-        return "default";
-    }
-  }
-
+  //const authUser = useAuthStore((state) => state.authUser) as User;
+  const { authUser } = useAuthStore() as { authUser: User };
   useEffect(() => {
-    if (hallazgo.id_responsable) {
-      const fetchUser = async () => {
-        const user = await UserService.getById(hallazgo.id_responsable as number);
+    const fetchUser = async () => {
+      if (hallazgo.id_responsable) {
+        const user = await UserService.getById(hallazgo.id_responsable as string);
+        //console.log("user:",user)
         setHallazgoUser(user);
-      };
-      fetchUser();
-    }
-  }, []);
+      }
+    };
+    fetchUser();
+  }, [hallazgo.id_responsable]);
 
   return (
     <>
@@ -50,7 +52,7 @@ const HallazgoResume: FC<HallazgoResumeProps> = ({ hallazgo }) => {
         <Text>{hallazgo.aspecto_fiscalizacion}</Text>
         <Space><Text>{hallazgo.estado_gestion}</Text>|<Text>{formatDate(hallazgo.fecha_limite)}</Text></Space>
         <Text>{hallazgoUser?.nombre}</Text>
-        {(authUser.roles.includes(ROLES.Oficina) || authUser.roles.includes(ROLES.Admin)) &&
+        {isUserRoleAdminOrOficina({user:authUser}) &&
         hallazgoUser && <UserStatus user={hallazgoUser} />
       }
       </Space>

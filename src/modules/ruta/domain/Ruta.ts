@@ -1,13 +1,19 @@
 export interface Ruta {
-  id: number;
+  id: string;
   nombre: string;
+}
+
+export enum RutaStatusEnum {
+    Asignada = "Asignada",
+    EnGestion = "En gestión",
+    Terminada = "Terminada"
 }
 
 export function isRuta(obj: any): obj is Ruta {
   return (
     typeof obj === 'object' &&
     obj !== null &&
-    typeof obj.id === 'number' &&
+    typeof obj.id === 'string' &&
     typeof obj.nombre === 'string'
   );
 }

@@ -1,6 +1,6 @@
 import { RutaRecord } from "@/modules/ruta_record/domain/RutaRecord";
 import { RutaRecordRepository } from "@/modules/ruta_record/domain/RutaRecordRepository";
-import { db } from "@/data/data.test";
+import { db } from "@/data/data-test";
 
 export const IndexedDBRutaRecordRepository: RutaRecordRepository = {
   getById: async (rutaRecordId) => {

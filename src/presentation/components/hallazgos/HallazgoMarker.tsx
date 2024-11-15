@@ -1,54 +1,67 @@
 import React, { useEffect, useRef } from 'react';
 import { Marker, Popup } from 'react-leaflet';
-import { Icon } from 'leaflet';
 import { Hallazgo } from '@/modules/hallazgo/domain/Hallazgo';
-import markerIcon from '@/assets/marker-icon-01.png';
 import { useMapStore } from '@/stores/map.store';
 import HallazgoCardContent from './HallazgoCardContent';
+import ErrorBoundary from '../ErrorBoundary';
+import { getMarkerIcon } from './utils/marker.utils';
 
 interface HallazgoMarkerProps {
   hallazgo: Hallazgo;
-  setFilteredHallazgos: React.Dispatch<React.SetStateAction<Hallazgo[]>>;
 }
 
-const customIcon = new Icon({
-  iconUrl: markerIcon,
-  iconSize: [30, 30],
-});
-
 const HallazgoMarker: React.FC<HallazgoMarkerProps> = ({ hallazgo }) => {
- 
-  const { setMarkerRef, isDraggingEnabled } = useMapStore();
-  const markerRef = useRef(null);
+  const setMarkerRef = useMapStore((state) => state.setMarkerRef);
+  const isDraggingEnabled = useMapStore((state) => state.isDraggingEnabled);
+  const markerRef = useRef<L.Marker | null>(null);
+  
   useEffect(() => {
+    console.log("useEffect en HallazgoMarker", hallazgo.id);
     if (markerRef.current) {
       setMarkerRef(hallazgo.id, markerRef.current);
+      console.log(`Cambiar icono de ${hallazgo.id}: ${hallazgo.estado_gestion}`);
+      markerRef.current.setIcon(getMarkerIcon(hallazgo.estado_gestion));
     }
-    // Limpieza al desmontar el componente
     return () => {
       setMarkerRef(hallazgo.id, null);
     };
   }, [hallazgo.id, setMarkerRef]);
-  
+
   if (!hallazgo.geolocation) return null;
+
+  const handleMouseOver = () => {
+    ;(window as any).disableMapTracking();
+    console.log("isDraggable.current", isDraggingEnabled(hallazgo.id));
+    if(!isDraggingEnabled(hallazgo.id)) {
+      markerRef.current?.dragging?.disable();
+    } else {
+      markerRef.current?.dragging?.enable();
+    }
+  };
+
+  const handleMouseOut = () => {
+    ;(window as any).enableMapTracking();
+  };
+
+  //console.log(`hallazgo.estado_gestion ${hallazgo.id}: ${hallazgo.estado_gestion}`);
+
   return (
     <Marker
       ref={markerRef}
       position={[hallazgo.geolocation.latitude, hallazgo.geolocation.longitude]}
-      icon={customIcon}
-      draggable={isDraggingEnabled(hallazgo.id)}
-      /*eventHandlers={{
-        dragend: (e) => {
-          const marker = e.target;
-          const position = marker.getLatLng();
-          console.log(`Marker ${hallazgo.id} moved to:`, position);
-          // Aquí puedes agregar lógica para actualizar la posición del hallazgo en el backend
-        },
-      }}*/
+      icon={getMarkerIcon(hallazgo.estado_gestion)}
+      riseOnHover={true}
+      draggable={false}
+      eventHandlers={{
+        mouseover: handleMouseOver,
+        mouseout: handleMouseOut
+      }}
     >
-      <Popup>
-        <HallazgoCardContent hallazgo={hallazgo} showMapButton={false} />
-      </Popup>
+      <ErrorBoundary fallback={<div>Error al cargar el contenido del hallazgo</div>}>
+        <Popup>
+          <HallazgoCardContent hallazgo={hallazgo} showMapButton={false} />
+        </Popup>
+      </ErrorBoundary>
     </Marker>
   );
 };

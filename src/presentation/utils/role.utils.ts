@@ -17,7 +17,15 @@ export function isUserRoleAdminOrOficina({user}:{user:User|null}) {
 }
 
 export function isUserRoleTerreno({user}:{user:User|null}) {
+    //console.log("user", user);
     if(user && user.roles.includes(ROLES.Terreno)) {
+        return true;
+    }
+    return false;
+}
+
+export function isUserRoleOficina({user}:{user:User|null}) {
+    if(user && user.roles.includes(ROLES.Oficina)) {
         return true;
     }
     return false;

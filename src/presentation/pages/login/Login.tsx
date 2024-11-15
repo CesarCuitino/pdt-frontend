@@ -2,7 +2,7 @@ import { Button, Flex, Form, Grid, Input, Select, theme, Typography } from "antd
 import { LockOutlined, MailOutlined } from "@ant-design/icons";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { SnackbarUtilities } from "@/shared/utils/snackbarManager";
+import { snackbar } from "@/shared/utils/snackbarManager";
 
 const { useToken } = theme;
 const { useBreakpoint } = Grid;
@@ -14,6 +14,7 @@ interface FormValues {
 }
 
 export default function Login() {
+  console.log("Login");
   const { handleLogin, isLoading, authUser } = useAuth();
   const { token } = useToken();
   const screens = useBreakpoint();
@@ -24,8 +25,9 @@ export default function Login() {
     // Si falla, el error sera manejado por Axios Interceptor
     // Firma un contrato con Backend para que devuelve un objeto { status, message }
     const response = await handleLogin(email, password);
+    console.log("response",response);
     if (response.message) {
-      SnackbarUtilities.toast(response.message,response.status)
+      snackbar.toast(response.message,response.status)
     }
   };
 

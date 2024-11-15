@@ -2,7 +2,7 @@ import { RutaRepository } from "@/modules/ruta/domain/RutaRepository";
 import { Ruta } from "@/modules/ruta/domain/Ruta";
 
 // Obtener una ruta por ID
-const getById = (repository: RutaRepository) => async (rutaId: number) => {
+const getById = (repository: RutaRepository) => async (rutaId: string) => {
   return await repository.getById(rutaId);
 };
 
@@ -19,12 +19,12 @@ const create = (repository: RutaRepository) => async (ruta: Omit<Ruta, 'id'>) =>
 // Actualizar una ruta existente
 const update =
   (repository: RutaRepository) =>
-  async (id: number, ruta: Partial<Ruta>) => {
+  async (id: string, ruta: Partial<Ruta>) => {
     return await repository.update(id, ruta);
   };
 
 // Eliminar una ruta
-const remove = (repository: RutaRepository) => async (rutaId: number) => {
+const remove = (repository: RutaRepository) => async (rutaId: string) => {
   return await repository.remove(rutaId);
 };
 

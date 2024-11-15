@@ -1,15 +1,14 @@
-import React from 'react';
 import { Card, Divider, Space, Button } from 'antd';
 import UserResume from './UserResume';
 import { User } from '@/modules/user/domain/User';
-import { useDrawerStore } from "@/stores/drawer.store";
+import { DrawersEnum, useDrawerStore } from "@/stores/drawer.store";
 
 interface UserCardProps {
   user: User;
 }
 
 const UserCard: React.FC<UserCardProps> = ({ user }) => {
-  const { setOpenUsersDrawer, setCurrentBottomUser } = useDrawerStore();
+  const { toggleDrawer, setBottomComponent } = useDrawerStore();
   return (
     <Card key={user.id} hoverable>
       <UserResume user={user} />
@@ -18,8 +17,8 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
         <Button
           type="primary"
           onClick={() => {
-            setOpenUsersDrawer(false);
-            setCurrentBottomUser({user: user, isOpen: true, zIndex: 1000});
+            toggleDrawer(DrawersEnum.Usuario);
+            setBottomComponent(DrawersEnum.Usuario, { data: user, isOpen: true, zIndex: 1000 });
           }}
         >
           Gestionar RRHH

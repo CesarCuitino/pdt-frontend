@@ -6,7 +6,7 @@ import RutaRecordResume from './RutaRecordResume';
 interface RutaRecordCardProps {
   rutaRecord: RutaRecord;
   modo_gestion?: boolean;
-  onRemove?: (rutaId: number) => void;
+  onRemove?: (rutaId: string) => void;
 }
 
 const RutaRecordCard: React.FC<RutaRecordCardProps> = ({ rutaRecord, modo_gestion, onRemove }) => {

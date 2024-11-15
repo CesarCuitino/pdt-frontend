@@ -1,5 +1,5 @@
 import { getValidationError } from "@/shared/utils/getValidationError";
-import { SnackbarUtilities } from "@/shared/utils/snackbarManager";
+import { snackbar } from "@/shared/utils/snackbarManager";
 import axios, { AxiosInstance } from "axios";
 import { AuthService } from "@/services";
 import { useAuthStore } from "@/stores/auth.store";
@@ -55,10 +55,10 @@ export const AxiosInterceptor = () => {
   axiosInstance.interceptors.request.use(
     (config) => {
       if (
-        config.url?.includes("/sites") ||
-        config.url?.includes("/users") ||
-        config.url?.includes("/customers") ||
-        config.url?.includes("/profiles")
+        config.url?.includes("/api/sites") ||
+        config.url?.includes("/api/users") ||
+        config.url?.includes("/api/customers") ||
+        config.url?.includes("/api/profiles")
       ) {
         const accessToken = useAuthStore.getState().accessToken;
         if (accessToken) {
@@ -79,7 +79,7 @@ export const AxiosInterceptor = () => {
     async (error) => {
       const originalConfig = error.config;
 
-      if (originalConfig.url !== "/auth/login" && error.response) {
+      if (originalConfig.url !== "/api/auth/login" && error.response) {
         if ((error.response.status === 401 || error.response.status === 403) && !originalConfig._retry) {
           originalConfig._retry = true;
           try {
@@ -89,10 +89,13 @@ export const AxiosInterceptor = () => {
             }
             
             const result = await AuthService.refreshToken(refreshToken);
-            useAuthStore.getState().setTokens({ 
-              accessToken: result.accessToken, 
-              refreshToken: result.refreshToken 
-            });
+            useAuthStore.getState().setAuth(
+              useAuthStore.getState().authUser!, 
+              { 
+                accessToken: result.accessToken, 
+                refreshToken: result.refreshToken 
+              }
+            );
             originalConfig.headers.Authorization = `Bearer ${result.accessToken}`;
             return axiosInstance(originalConfig);
           } catch (_error) {
@@ -102,7 +105,7 @@ export const AxiosInterceptor = () => {
         }
       }
       
-      SnackbarUtilities.error(getValidationError(error.code));
+      snackbar.error(getValidationError(error.code));
       return Promise.reject(error);
     }
   );
@@ -123,6 +126,7 @@ export const httpClient: HttpClient = {
    */
   get: async <T>(url: string, params?: object): Promise<T> => {
     const response = await axiosInstance.get<T>(url, { params });
+    console.log("response en httpClient.get", response);
     return response.data;
   },
 

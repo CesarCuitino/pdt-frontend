@@ -1,6 +1,6 @@
 import { Ruta } from "@/modules/ruta/domain/Ruta"; // Importar Ruta
 import { RutaRepository } from "@/modules/ruta/domain/RutaRepository"; // Importar RutaRepository
-import { db } from "@/data/data.test"; // Importar base de datos
+import { db } from "@/data/data-test"; // Importar base de datos
 
 export const IndexedDBRutaRepository: RutaRepository = { // Crear IndexedDBRutaRepository
   getById: async (rutaId) => {

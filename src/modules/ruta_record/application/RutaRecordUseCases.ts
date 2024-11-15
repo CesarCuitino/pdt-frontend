@@ -2,7 +2,7 @@ import { RutaRecordRepository } from "@/modules/ruta_record/domain/RutaRecordRep
 import { RutaRecord } from "@/modules/ruta_record/domain/RutaRecord";
 
 // Obtener un registro por ID
-const getById = (repository: RutaRecordRepository) => async (recordId: number) => {
+const getById = (repository: RutaRecordRepository) => async (recordId: string) => {
   return await repository.getById(recordId);
 };
 
@@ -12,7 +12,7 @@ const getAll = (repository: RutaRecordRepository) => async () => {
 };
 
 // Obtener registros por userId
-const getByUserId = (repository: RutaRecordRepository) => async (userId: number) => {
+const getByUserId = (repository: RutaRecordRepository) => async (userId: string) => {
   return await repository.getByUserId(userId);
 };
 
@@ -24,12 +24,12 @@ const create = (repository: RutaRecordRepository) => async (record: Omit<RutaRec
 // Actualizar un registro existente
 const update =
   (repository: RutaRecordRepository) =>
-  async (record: Partial<RutaRecord> & { id: number }) => {
+  async (record: Partial<RutaRecord> & { id: string }) => {
     return await repository.update(record);
   };
 
 // Eliminar un registro
-const remove = (repository: RutaRecordRepository) => async (recordId: number) => {
+const remove = (repository: RutaRecordRepository) => async (recordId: string) => {
   return await repository.remove(recordId);
 };
 

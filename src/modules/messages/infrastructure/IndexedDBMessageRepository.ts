@@ -1,6 +1,6 @@
 import { Message } from "@/modules/messages/domain/Message";
 import { MessageRepository } from "@/modules/messages/domain/MessageRepository";
-import { db } from "@/data/data.test";
+import { db } from "@/data/data-test";
 
 export const IndexedDBMessageRepository: MessageRepository = {
   getById: async (messageId) => {

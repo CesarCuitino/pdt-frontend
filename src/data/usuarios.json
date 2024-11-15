@@ -1,7 +1,7 @@
 [
   
   {
-    "id": 1,
+    "id": "1",
     "nombre": "César Admin",
     "foto": "https://placehold.co/330x330",
     "apellido_paterno": "",
@@ -16,10 +16,11 @@
     "id_messages":[],
     "id_ruta_iniciada": null,
     "id_hallazgo_gestion_iniciada": null,
-    "is_online": false
+    "is_online": false,
+    "geolocation": null
   },
   {
-    "id": 2,
+    "id": "2",
     "nombre": "Lucho Terreno",
     "foto": "https://placehold.co/330x330",
     "apellido_paterno": "Ambiado",
@@ -29,15 +30,16 @@
     "roles": [2001],
     "email": "terreno1@test.com",
     "active": true,
-    "id_rutas": [1],
-    "id_hallazgos": [1,2],
-    "id_messages":[1,2],
-    "id_ruta_iniciada": 1,
-    "id_hallazgo_gestion_iniciada": 1,
-    "is_online": true
+    "id_rutas": ["1"],
+    "id_hallazgos": ["1","2"],
+    "id_messages":["1","2"],
+    "id_ruta_iniciada": "1",
+    "id_hallazgo_gestion_iniciada": "1",
+    "is_online": true,
+    "geolocation": null
   },
   {
-    "id": 3,
+    "id": "3",
     "nombre": "Gerardo Terreno",
     "foto": "https://placehold.co/330x330",
     "apellido_paterno": "",
@@ -47,15 +49,16 @@
     "roles": [2001],
     "email": "terreno2@test.com",
     "active": true,
-    "id_rutas": [2],
+    "id_rutas": ["1"],
     "id_hallazgos": [],
-    "id_messages":[3],
-    "id_ruta_iniciada": 2,
+    "id_messages":["3"],
+    "id_ruta_iniciada": null,
     "id_hallazgo_gestion_iniciada": null,
-    "is_online": true
+    "is_online": true,
+    "geolocation": null
   },
   {
-    "id": 4,
+    "id": "4",
     "nombre": "Juanito Terreno",
     "foto": "https://placehold.co/330x330",
     "apellido_paterno": "",
@@ -65,15 +68,16 @@
     "roles": [2001],
     "email": "terreno3@test.com",
     "active": true,
-    "id_rutas": [],
+    "id_rutas": ["1"],
     "id_hallazgos": [],
     "id_messages":[],
     "id_ruta_iniciada": null,
     "id_hallazgo_gestion_iniciada": null,
-    "is_online": true
+    "is_online": true,
+    "geolocation": null
   },
   {
-    "id": 5,
+    "id": "5",
     "nombre": "Francisca Terreno",
     "foto": "https://placehold.co/330x330",
     "apellido_paterno": "",
@@ -88,10 +92,11 @@
     "id_messages":[],
     "id_ruta_iniciada": null,
     "id_hallazgo_gestion_iniciada": null,
-    "is_online": false
+    "is_online": false,
+    "geolocation": null
   },
   {
-    "id": 6,
+    "id": "6",
     "nombre": "Teresa Oficina",
     "foto": "https://placehold.co/330x330",
     "apellido_paterno": "",
@@ -106,10 +111,11 @@
     "id_messages":[],
     "id_ruta_iniciada": null,
     "id_hallazgo_gestion_iniciada": null,
-    "is_online": false
+    "is_online": false,
+    "geolocation": null
   },
   {
-    "id": 7,
+    "id": "7",
     "nombre": "Rolo Oficina",
     "foto": "https://placehold.co/330x330",
     "apellido_paterno": "",
@@ -124,6 +130,7 @@
     "id_messages":[],
     "id_ruta_iniciada": null,
     "id_hallazgo_gestion_iniciada": null,
-    "is_online": false
+    "is_online": false,
+    "geolocation": null
   }
 ]

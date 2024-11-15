@@ -3,9 +3,10 @@ import { Flex, Dropdown, Divider, Space, Button, Avatar, Typography, theme } fro
 import { FiUser, FiLogOut } from 'react-icons/fi';
 import { useResponsive } from '@/hooks/useResponsive';
 import { useAuth } from '@/hooks/useAuth';
-import { printRole } from '@/presentation/utils/role.utils';
+import { isUserRoleAdminOrOficina, printRole } from '@/presentation/utils/role.utils';
 import UserProfileModal from './UserProfileModal';
 import { User } from '@/modules/user/domain/User';
+import HallazgoUploadModal from '../hallazgos/HallazgoUploadModal';
 
 interface UserProfileProps {}
 
@@ -18,7 +19,7 @@ const UserProfile: React.FC<UserProfileProps> = () => {
   const { token } = useToken();
   const { lg } = useResponsive();
   const [showPerfil, setShowPerfil ] = useState(false);
-
+  const [showUploadHallazgos, setShowUploadHallazgos ] = useState(false);
   const contentStyle: React.CSSProperties = {
     backgroundColor: token.colorBgElevated,
     borderRadius: token.borderRadiusLG,
@@ -32,18 +33,27 @@ const UserProfile: React.FC<UserProfileProps> = () => {
   const handleShowPerfil = () => {
     setShowPerfil(true);
   }
-
   const handleModalPerfilOk = () => {
     setShowPerfil(false);
   };
-
   const handleModalPerfilCancel = () => {
     setShowPerfil(false);
+  };
+
+  const handleUploadHallazgos = () => {
+    setShowUploadHallazgos(true);
+  }
+  const handleModalUploadHallazgosOk = () => {
+    setShowUploadHallazgos(false);
+  };
+  const handleModalUploadHallazgosCancel = () => {
+    setShowUploadHallazgos(false);
   };
 
   return (
     <>
         <UserProfileModal showPerfil={showPerfil} handleModalPerfilOk={handleModalPerfilOk} handleModalPerfilCancel={handleModalPerfilCancel} />
+        <HallazgoUploadModal showModal={showUploadHallazgos} handleModalOk={handleModalUploadHallazgosOk} handleModalCancel={handleModalUploadHallazgosCancel} />
         <Flex gap="small" align="center">
         
         {lg && (
@@ -73,7 +83,11 @@ const UserProfile: React.FC<UserProfileProps> = () => {
                 {
                 key: "2",
                 label: <span style={{ width: "100%", display: "block" }} onClick={handleShowPerfil}>Perfil</span>,
-                }
+                },
+                ...(isUserRoleAdminOrOficina({user: authUser}) ? [{
+                key: "3",
+                    label: <span style={{ width: "100%", display: "block" }} onClick={handleUploadHallazgos}>Subir Excel de Hallazgos</span>,
+                }] : [])
             ]
             }}
             placement="bottomRight"

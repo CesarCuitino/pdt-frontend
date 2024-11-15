@@ -4,7 +4,7 @@ import { Hallazgo } from "@/modules/hallazgo/domain/Hallazgo";
 import { FiInfo, FiNavigation, FiPlus } from "react-icons/fi";
 import HallazgoResume from "@/presentation/components/hallazgos/HallazgoResume";
 import { formatDate } from "@/shared/utils/formatDate";
-import { UserService } from "@/services/";
+//import { UserService } from "@/services/";
 import { User } from "@/modules/user/domain/User";
 import TextArea from "antd/es/input/TextArea";
 import { Image, Upload } from 'antd';
@@ -12,6 +12,8 @@ import type { GetProp, UploadFile, UploadProps } from 'antd';
 import { useResponsive } from "@/hooks/useResponsive";
 import { useAuthStore } from "@/stores/auth.store";
 import { isUserTerrenoInGestion } from "@/presentation/utils/role.utils";
+import { snackbar } from "@/shared/utils/snackbarManager";
+//import { Auth } from "@/modules/auth/domain/Auth";
 
 interface HallazgoProps {
   hallazgo: Hallazgo | null;
@@ -34,8 +36,8 @@ const HallazgoContent: FC<HallazgoProps> = ({ hallazgo }) => {
 
   if (!hallazgo) return <></>;
 
-  const authUser = useAuthStore((state) => state.authUser) as User;
-  const setAuthUser = useAuthStore((state) => state.setAuthUser);
+  const { authUser } = useAuthStore() as { authUser: User };
+  console.log("authUser en HallazgoContent", authUser);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState('');
   const [fileList, setFileList] = useState<UploadFile[]>([]);
@@ -50,8 +52,16 @@ const HallazgoContent: FC<HallazgoProps> = ({ hallazgo }) => {
   }));
 
   const handleIniciarGestion = async () => {
-    const updatedUser = await UserService.update({ ...authUser, id_hallazgo_gestion_iniciada: authUser.id_hallazgo_gestion_iniciada ? null : hallazgo.id });
-    setAuthUser(updatedUser);
+    try {
+      /*const updatedUser = await UserService.update({ 
+        ...authUser, 
+        id_hallazgo_gestion_iniciada: authUser.id_hallazgo_gestion_iniciada ? null : hallazgo.id 
+      });*/
+      //setAuth(updatedUser, { accessToken: null, refreshToken: null });
+    } catch (error) {
+      console.error("Error al actualizar el usuario:", error);
+      snackbar.error("Error al actualizar el estado de gestión");
+    }
   };
 
   const handlePreview = async (file: UploadFile) => {

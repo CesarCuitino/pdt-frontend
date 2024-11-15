@@ -1,6 +1,6 @@
 import { User } from "@/modules/user/domain/User";
 import { UserRepository } from "@/modules/user/domain/UserRepository";
-import { db } from "@/data/data.test";
+import { db } from "@/data/data-test";
 
 export const IndexedDBUserRepository: UserRepository = {
   getById: async (userId) => {

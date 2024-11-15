@@ -16,26 +16,26 @@ const UserEditModal: React.FC<UserEditModalProps> = ({
   handleModalOk,
   handleModalCancel
 }) => {
-  const currentBottomUser = useDrawerStore((state) => state.currentBottomUser);
+  const { bottomComponents } = useDrawerStore();
   const [form] = Form.useForm();
   const {lg} = useResponsive();
   useEffect(() => {
-    if (currentBottomUser.user) {
+    if (bottomComponents.user.data) {
       form.setFieldsValue({
-        rol: printRole(currentBottomUser.user.roles),
-        nombre: currentBottomUser.user.nombre,
-        apellido_paterno: currentBottomUser.user.apellido_paterno,
-        apellido_materno: currentBottomUser.user.apellido_materno,
-        rut: currentBottomUser.user.rut,
-        cargo: currentBottomUser.user.cargo,
-        email: currentBottomUser.user.email,
+        rol: printRole(bottomComponents.user.data.roles),
+        nombre: bottomComponents.user.data.nombre,
+        apellido_paterno: bottomComponents.user.data.apellido_paterno,
+        apellido_materno: bottomComponents.user.data.apellido_materno,
+        rut: bottomComponents.user.data.rut,
+        cargo: bottomComponents.user.data.cargo,
+        email: bottomComponents.user.data.email,
         password: "",
         confirmPassword: "",
       });
     }
-  }, [currentBottomUser.user, form]);
+  }, [bottomComponents.user.data, form]);
 
-  if (!currentBottomUser.user) return null;
+  if (!bottomComponents.user.data) return null;
   return (
     <Modal width={lg ? 742 : 520} title="EDITAR USUARIO" open={showModal} onOk={handleModalOk} okText="Guardar" onCancel={handleModalCancel}>
       <div style={{padding: lg ? "0 64px 64px 64px" : "0"}}>
@@ -46,13 +46,13 @@ const UserEditModal: React.FC<UserEditModalProps> = ({
         form={form}
         layout="vertical"
         initialValues={{
-          rol: printRole(currentBottomUser.user.roles),
-          nombre: currentBottomUser.user.nombre,
-          apellido_paterno: currentBottomUser.user.apellido_paterno,
-          apellido_materno: currentBottomUser.user.apellido_materno,
-          rut: currentBottomUser.user.rut,
-          cargo: currentBottomUser.user.cargo,
-          email: currentBottomUser.user.email,
+          rol: printRole(bottomComponents.user.data.roles),
+          nombre: bottomComponents.user.data.nombre,
+          apellido_paterno: bottomComponents.user.data.apellido_paterno,
+          apellido_materno: bottomComponents.user.data.apellido_materno,
+          rut: bottomComponents.user.data.rut,
+          cargo: bottomComponents.user.data.cargo,
+          email: bottomComponents.user.data.email,
           password: "",
           confirmPassword: "",
         }}

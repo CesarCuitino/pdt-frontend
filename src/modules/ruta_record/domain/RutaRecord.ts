@@ -1,7 +1,7 @@
 export interface RutaRecord {
-    id:number;
-    user_id:number;
-    ruta_id:number;
+    id:string;
+    user_id:string;
+    ruta_id:string;
     fecha_limite:string;
     fecha_inicio:string | null;
     fecha_asignacion:string;
@@ -19,9 +19,9 @@ export function isRutaRecord(obj: any): obj is RutaRecord {
     return (
         typeof obj === 'object' &&
         obj !== null &&
-        typeof obj.id === 'number' &&
-        typeof obj.user_id === 'number' &&
-        typeof obj.ruta_id === 'number' &&
+        typeof obj.id === 'string' &&
+        typeof obj.user_id === 'string' &&
+        typeof obj.ruta_id === 'string' &&
         typeof obj.fecha_limite === 'string' &&
         (obj.fecha_inicio === null || typeof obj.fecha_inicio === 'string') &&
         typeof obj.fecha_asignacion === 'string' &&

@@ -26,8 +26,8 @@
     /* Linting */
     "strict": true, // Habilita todas las comprobaciones estrictas
     "noImplicitAny": true, // Evita el uso de 'any' implícito
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
     "esModuleInterop": true, // Facilita la importación de módulos CommonJS
     "strictNullChecks": true // Asegura que los valores nulos sean manejados correctamente

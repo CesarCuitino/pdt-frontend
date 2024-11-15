@@ -6,7 +6,7 @@ interface HallazgoCardProps {
   hallazgo: Hallazgo;
   showMapButton?: boolean;
   modo_gestion?: boolean;
-  onRemove?: (hallazgoId: number) => void;
+  onRemove?: (hallazgoId: string) => void;
 }
 
 const HallazgoCard: FC<HallazgoCardProps> = ({
@@ -18,6 +18,7 @@ const HallazgoCard: FC<HallazgoCardProps> = ({
 
   return (
     <Card
+      data-testid="hallazgo-card"
       hoverable
       cover={<img alt="example" src="https://placehold.co/330x150" />}
     >

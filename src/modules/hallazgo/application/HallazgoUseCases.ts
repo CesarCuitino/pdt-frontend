@@ -3,7 +3,7 @@ import { HallazgoRepository } from "@/modules/hallazgo/domain/HallazgoRepository
 import { Hallazgo } from "@/modules/hallazgo/domain/Hallazgo";
 
 // Obtener un hallazgo por ID
-const getById = (repository: HallazgoRepository) => async (hallazgoId: number) => {
+const getById = (repository: HallazgoRepository) => async (hallazgoId: string) => {
   return await repository.getById(hallazgoId);
 };
 
@@ -18,20 +18,25 @@ const create = (repository: HallazgoRepository) => async (hallazgo: Hallazgo) =>
 };
 
 // Obtener hallazgos por ruta
-const getByRuta = (repository: HallazgoRepository) => async (rutaId: number) => {
+const getByRuta = (repository: HallazgoRepository) => async (rutaId: string) => {
   return await repository.getByRuta(rutaId);
 };
 
 // Actualizar un hallazgo existente
 const update =
   (repository: HallazgoRepository) =>
-  async (hallazgo: Partial<Hallazgo> & { id: number }) => {
+  async (hallazgo: Partial<Hallazgo> & { id: string }) => {
     return await repository.update(hallazgo);
   };
 
 // Eliminar un hallazgo
-const remove = (repository: HallazgoRepository) => async (hallazgoId: number) => {
+const remove = (repository: HallazgoRepository) => async (hallazgoId: string) => {
   return await repository.remove(hallazgoId);
+};
+
+// Subir un archivo
+const fileUpload = (repository: HallazgoRepository) => async (file: File) => {
+  return await repository.fileUpload(file);
 };
 
 // Crear el servicio de hallazgos
@@ -43,5 +48,6 @@ export const createHallazgoService = (repository: HallazgoRepository) => {
     create: create(repository),
     update: update(repository),
     remove: remove(repository),
+    fileUpload: fileUpload(repository),
   };
 };

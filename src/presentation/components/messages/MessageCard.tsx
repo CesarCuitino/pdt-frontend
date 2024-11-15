@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, Divider, Space, Button } from 'antd';
 import MessageResume from './MessageResume';
 import { Message } from '@/modules/messages/domain/Message';
-import { useDrawerStore } from '@/stores/drawer.store';
+import { DrawersEnum, useDrawerStore } from '@/stores/drawer.store';
 
 interface MessageCardProps {
   message: Message;
@@ -11,7 +11,7 @@ interface MessageCardProps {
 const MessageCard: React.FC<MessageCardProps> = ({
   message
 }) => {
-  const { setOpenMessagesDrawer, setCurrentBottomMessage } = useDrawerStore();
+   const { setOpenDrawer, setBottomComponent } = useDrawerStore();
   return (
     <Card hoverable>
       <MessageResume message={message} />
@@ -20,8 +20,8 @@ const MessageCard: React.FC<MessageCardProps> = ({
         <Button
           type="primary"
           onClick={() => {
-            setOpenMessagesDrawer(false);
-            setCurrentBottomMessage({message: message, isOpen: true, zIndex: 1000});
+            setOpenDrawer(DrawersEnum.Mensaje, false);
+            setBottomComponent(DrawersEnum.Mensaje, { data: message, isOpen: true, zIndex: 1000 });
           }}
         >
           Ver

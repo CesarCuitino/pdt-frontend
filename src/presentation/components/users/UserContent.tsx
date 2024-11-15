@@ -49,9 +49,9 @@ const fetchAllHallazgos = async () => {
 const UserContent: FC<UserContentProps> = ({ user }) => {
   if (!user) return <></>;
   const [allRutas, setAllRutas] = useState<Ruta[]>([]);
-  const [userRutas, setUserRutas] = useState<number[]>([]);
+  const [userRutas, setUserRutas] = useState<string[]>([]);
   const [allHallazgos, setAllHallazgos] = useState<Hallazgo[]>([]);
-  const [userHallazgos, setUserHallazgos] = useState<number[]>([]);
+  const [userHallazgos, setUserHallazgos] = useState<string[]>([]);
   const [isOpenSelectHallazgos, setIsOpenSelectHallazgos] = useState<boolean>(false);
   const [isOpenSelectRutas, setIsOpenSelectRutas] = useState<boolean>(false);
   const [rutaSelected, setRutaSelected] = useState<Ruta | null>(null);
@@ -59,23 +59,23 @@ const UserContent: FC<UserContentProps> = ({ user }) => {
   const toggleIsOpenSelectHallazgos = () => setIsOpenSelectHallazgos(!isOpenSelectHallazgos);
   const toggleIsOpenSelectRutas = () => setIsOpenSelectRutas(!isOpenSelectRutas);
   const {lg} = useResponsive();
-  const updateUserRutas = async (rutaId:number) => {
+  const updateUserRutas = async (rutaId:string) => {
     console.log("updateUserRutas", rutaId);
     const updatedUser = await UserService.update({...user,id_rutas:[...user.id_rutas, rutaId]});
     setUserRutas(updatedUser.id_rutas);
   }
-  const updateUserHallazgos = async (hallazgoId:number) => {
+  const updateUserHallazgos = async (hallazgoId:string) => {
     console.log("updateUserHallazgos", hallazgoId);
     const updatedUser = await UserService.update({...user,id_hallazgos:[...user.id_hallazgos, hallazgoId]});
     setUserHallazgos(updatedUser.id_hallazgos);
   }
-  const removeUserRuta = async (rutaId:number) => {
+  const removeUserRuta = async (rutaId:string) => {
     console.log("removeUserRuta", rutaId);
     const updatedUser = await UserService.update({...user,id_rutas:user.id_rutas.filter(id => id !== rutaId)});
     console.log("removeUserRuta", updatedUser);
     setUserRutas(updatedUser.id_rutas);
   }
-  const removeUserHallazgo = async (hallazgoId:number) => {
+  const removeUserHallazgo = async (hallazgoId:string) => {
     console.log("removeUserHallazgo", hallazgoId);
     const updatedUser = await UserService.update({...user,id_hallazgos:user.id_hallazgos.filter(id => id !== hallazgoId)});
     console.log("removeUserHallazgo", updatedUser);
@@ -106,12 +106,12 @@ const UserContent: FC<UserContentProps> = ({ user }) => {
         open={isOpenSelectRutas} 
         placeholder="Seleccione una Ruta"
         options={allRutas.map(ruta => ({value:ruta.id, label:ruta.nombre}))}
-        onChange={(value:number) => {
+        onChange={(value:string) => {
           const ruta = allRutas.find(ruta => ruta.id === value);
           setRutaSelected(ruta || null);
         }}
         />
-        <Button type="primary" onClick={()=>updateUserRutas(rutaSelected?.id ?? 0)}>Asignar</Button>
+        <Button type="primary" onClick={()=>updateUserRutas(rutaSelected?.id ?? "0")}>Asignar</Button>
         </Flex>
       </Form.Item>
       <Form.Item label="Asignar Hallazgo" name="hallazgo" style={{width:"100%"}}>
@@ -123,12 +123,12 @@ const UserContent: FC<UserContentProps> = ({ user }) => {
         open={isOpenSelectHallazgos} 
         placeholder="Seleccione un Hallazgo" 
         options={allHallazgos.map(hallazgo => ({value:hallazgo.id, label:hallazgo.nombre}))}
-        onChange={(value:number) => {
+        onChange={(value:string) => {
           const hallazgo = allHallazgos.find(hallazgo => hallazgo.id === value);
           setHallazgoSelected(hallazgo || null);
         }}
         />
-        <Button type="primary" onClick={()=>updateUserHallazgos(hallazgoSelected?.id ?? 0)}>Asignar</Button>
+        <Button type="primary" onClick={()=>updateUserHallazgos(hallazgoSelected?.id ?? "0")}>Asignar</Button>
         </Flex>
       </Form.Item>
       </Flex>
