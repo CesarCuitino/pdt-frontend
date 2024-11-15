@@ -6,8 +6,8 @@ Esta documentación está en desarrollo y es susceptible a cambios.
 
 URL de desarrollo: 
 
-[https://pdt-frontend.pages.dev](https://pdt-frontend.pages.dev) (10-10-2024)
-[https://pdt-frontend-m4.pages.dev](https://pdt-frontend-m4.pages.dev) (15-11-2024)
+- [https://pdt-frontend.pages.dev](https://pdt-frontend.pages.dev) (10-10-2024)
+- [https://pdt-frontend-m4.pages.dev](https://pdt-frontend-m4.pages.dev) (15-11-2024)
 
 ## 1. Requerimientos
 
