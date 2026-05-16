@@ -2,7 +2,7 @@
 
 Autor: [César Cuitiño](https://www.linkedin.com/in/cesarcuitino/)
 
-Esta documentación está en desarrollo y es susceptible a cambios.
+> **Para reclutadores y visitantes:** Este repositorio se publica como parte de mi portafolio profesional para evidenciar mis competencias en desarrollo frontend. El proyecto es una aplicación web desarrollada para la gestión y procesamiento de datos recopilados en terreno, incluyendo autenticación, manejo de estado global, consumo de APIs REST y soporte offline mediante PWA. La arquitectura sigue los principios de **Domain-Driven Design (DDD)**, **Clean Architecture** y **Arquitectura Hexagonal (Ports & Adapters)**: cada módulo de negocio (`auth`, `hallazgo`, `ruta`, `user`, etc.) está organizado en capas `domain` / `application` / `infrastructure`, con interfaces de repositorio como puertos y múltiples implementaciones como adaptadores (API REST, IndexedDB, fakes para testing). El stack principal incluye **React**, **TypeScript**, **Zustand**, **React Router** y **Vite**, entre otras tecnologías detalladas más abajo.
 
 URL de desarrollo: 
 
@@ -18,7 +18,7 @@ URL de desarrollo:
 
 ```sh
 # clonar el proyecto
-git clone https://github.com/Ahainfor/pdt-frontend
+git clone https://github.com/CesarCuitino/pdt-frontend
 
 # entrar al directorio del proyecto
 cd pdt-frontend
@@ -30,7 +30,7 @@ npm install
 npm run dev
 ```
 
-## 3 Framework y Biblioteca Principal
+## 3. Framework y Biblioteca Principal
 
 - **React**
   - **Descripción**: Biblioteca de JavaScript para la construcción de interfaces de usuario interactivas y reutilizables.
@@ -104,10 +104,10 @@ npm run dev
 
 ## 11. Arquitectura del Software
 
-- **Arquitectura Limpia**
+- **Domain-Driven Design (DDD)**, **Clean Architecture** y **Arquitectura Hexagonal (Ports & Adapters)**
 
-  - **Descripción**: Conjunto de principios y patrones de diseño de software que promueven la separación de preocupaciones y la independencia de las capas de la aplicación.
-  - **Propósito**: Facilitar la mantenibilidad, escalabilidad y testabilidad del código, permitiendo una evolución más sencilla de la aplicación a lo largo del tiempo.
+  - **Descripción**: El proyecto combina estos tres enfoques: DDD organiza el código en bounded contexts (módulos de negocio independientes); Clean Architecture establece la separación en capas `domain` / `application` / `infrastructure`; y la Arquitectura Hexagonal define interfaces de repositorio como puertos y múltiples implementaciones concretas como adaptadores (API REST, IndexedDB, fakes para testing).
+  - **Propósito**: Facilitar la mantenibilidad, escalabilidad y testabilidad del código, desacoplando completamente la lógica de negocio de los detalles de infraestructura y permitiendo intercambiar implementaciones (por ejemplo, de API a IndexedDB al pasar a modo offline) sin modificar los casos de uso.
 
 - **Estructura de Directorio**
 
@@ -115,6 +115,7 @@ La estructura de directorios sigue los principios de la Arquitectura Limpia apli
 
 ```tree
 ├── __tests__
+├── adapters
 ├── assets
 ├── axios
 ├── data
@@ -233,7 +234,7 @@ El directorio `mocks` contiene los mocks de las APIs externas para el desarrollo
 
 ### 📂modules
 
-El directorio `modules` es el corazón de la aplicación y sigue los principios de la Arquitectura Limpia. Cada módulo (como `auth`, `hallazgo`, `ruta`, etc.) representa una funcionalidad específica del sistema y está dividido en tres capas principales:
+El directorio `modules` es el corazón de la aplicación y sigue los principios de **DDD**, **Clean Architecture** y **Arquitectura Hexagonal**. Cada módulo (`auth`, `hallazgo`, `ruta`, `ruta_record`, `user`, `messages`, `pending_operation`) representa un bounded context independiente y está dividido en tres capas principales:
 
 1. **Domain**: 
    - Contiene las entidades y reglas de negocio centrales.
